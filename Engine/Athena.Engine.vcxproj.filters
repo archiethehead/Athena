@@ -16,7 +16,6 @@
     <ClInclude Include="Include\renderer\openGL.h" />
     <ClInclude Include="Include\viewport\viewport.h" />
     <ClInclude Include="Include\debug\logger.h" />
-    <ClInclude Include="Include\nodes\Node.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\engine.cpp">
@@ -27,10 +26,5 @@
     <ClCompile Include="Source\viewport\viewport.cpp" />
     <ClCompile Include="External\GLAD\src\gl.c" />
     <ClCompile Include="Source\debug\logger.cpp" />
-    <ClCompile Include="Source\nodes\node.cpp" />
-    <ClCompile Include="Include\nodes\3D\node3D.h" />
-    <ClCompile Include="Source\nodes\3D\node3D.cpp" />
-    <ClCompile Include="Source\nodes\3D\mesh3D.cpp" />
-    <ClCompile Include="Include\nodes\3D\mesh3D.h" />
   </ItemGroup>
 </Project>

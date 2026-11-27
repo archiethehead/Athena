@@ -10,10 +10,10 @@
     <BaseOutputPath>$(SolutionDir)\x64\$(Configuration)\</BaseOutputPath>
     <BaseIntermediateOutputPath>$(SolutionDir)\x64\$(Configuration)\Athena.Editor\</BaseIntermediateOutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Models\" />
     <AvaloniaResource Include="Assets\**" />
   </ItemGroup>
 
