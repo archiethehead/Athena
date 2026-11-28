@@ -19,17 +19,21 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Include\debug\logger.h" />
+    <ClInclude Include="Include\Debug\logger.h" />
     <ClInclude Include="Include\engine.h" />
     <ClInclude Include="Include\renderer\openGL.h" />
     <ClInclude Include="Include\renderer\renderer.h" />
     <ClInclude Include="Include\viewport\viewport.h" />
+    <ClInclude Include="Include\Object\athenaObject.h" />
+    <ClInclude Include="include\object\memoryManager.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="External\GLAD\src\gl.c" />
+    <ClCompile Include="source\object\memoryManager.cpp" />
+    <ClCompile Include="Source\Object\athenaObject.cpp" />
     <ClCompile Include="Source\debug\logger.cpp" />
     <ClCompile Include="Source\engine.cpp" />
-    <ClCompile Include="Source\renderer\openGL.cpp" />
+    <ClCompile Include="Source\renderer\opengl.cpp" />
     <ClCompile Include="Source\renderer\renderer.cpp" />
     <ClCompile Include="Source\viewport\viewport.cpp" />
   </ItemGroup>

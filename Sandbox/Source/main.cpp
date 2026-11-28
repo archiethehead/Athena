@@ -1,5 +1,5 @@
 #include "delta.h"
-#include "Engine.h"
+#include "engine.h"
 
 #ifdef _WIN32
 
@@ -19,7 +19,7 @@ void crash() {
 
 int main() {
 	
-	athenaEngine engine = athenaEngine::GetEngine();
+	athenaEngine engine = athenaEngine::getEngine();
 	engine.setCrashCallback(crash);
 
 	if (!engine.init(540, 480)) return -1;

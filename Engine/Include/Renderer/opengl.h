@@ -1,7 +1,6 @@
 #pragma once
 #include "SDL3/SDL.h"
-
-#include "Renderer/renderer.h"
+#include "renderer/renderer.h"
 
 
 class openGLRenderer : public baseRenderer {

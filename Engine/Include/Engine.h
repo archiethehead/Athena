@@ -20,11 +20,11 @@
 
 #endif // ifdef _WIN32s
 
-#include "Viewport/viewport.h"
-#include "Renderer/renderer.h"
+#include "renderer/renderer.h"
+#include "viewport/viewport.h"
 
 typedef void (*CrashCallbackFunction)();
-static CrashCallbackFunction s_SandboxCrashCallback = nullptr;
+static CrashCallbackFunction sandboxCrashCallback = nullptr;
 
 class DLL_LINK athenaEngine {
 
@@ -33,7 +33,7 @@ public:
 	void update(float fDelta);
 	void setCrashCallback(CrashCallbackFunction FPCrashCallback);
 	bool init(int x, int y);
-	static athenaEngine& GetEngine();
+	static athenaEngine& getEngine();
 
 private:
 

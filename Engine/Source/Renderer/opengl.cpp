@@ -1,5 +1,5 @@
-#include "Renderer/OpenGL.h"
-#include "Debug/Logger.h"
+#include "renderer/openGL.h"
+#include "debug/logger.h"
 #include "glad/gl.h"
 
 bool openGLRenderer::init(SDL_Window* WindowHandle) {

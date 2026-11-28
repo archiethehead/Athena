@@ -1,5 +1,5 @@
-#include "Renderer/renderer.h"
-#include "Renderer/openGL.h"
+#include "renderer/renderer.h"
+#include "renderer/opengl.h"
 #include "SDL3/SDL.h"
 
 baseRenderer::graphicsAPI baseRenderer::currentGraphicsAPI = baseRenderer::graphicsAPI::OpenGL;

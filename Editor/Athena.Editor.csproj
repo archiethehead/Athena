@@ -33,6 +33,10 @@
     <ProjectReference Include="..\Sandbox\Athena.Sandbox.vcxproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Models\" />
+  </ItemGroup>
+
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
     <Exec Command="rd obj /s /q" />
   </Target>
