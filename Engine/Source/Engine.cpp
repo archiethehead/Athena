@@ -12,8 +12,9 @@
 #include <string>
 
 
-athenaEngine::athenaEngine() :	viewport(viewport::getViewport()),
-								renderer(baseRenderer::createRenderer()) {
+athenaEngine::athenaEngine() :	engineViewport(viewport::getViewport()),
+								engineRenderer(baseRenderer::createRenderer()),
+								engineMemoryManager(memoryManager::getMemoryManager()){
 
 #ifdef _WIN32
 
@@ -30,6 +31,9 @@ athenaEngine::athenaEngine() :	viewport(viewport::getViewport()),
 
 void athenaEngine::update(float fDelta) {
 	
+	static float time = 0.0f;
+	time += fDelta;
+
 	return;
 
 }
@@ -42,18 +46,15 @@ void athenaEngine::setCrashCallback(CrashCallbackFunction CrashCallback) {
 
 bool athenaEngine::init(int x, int y) {
 
-	DEBUG_OUT("ATHENA ENGINE\n", outputOptions::None);
-	DEBUG_OUT("\nInitializing Engine\n", outputOptions::None);
+	DEBUG_OUT("ATHENA ENGINE\n", outputOptions::none);
+	DEBUG_OUT("\nInitializing Engine\n", outputOptions::none);
 
-	if (!viewport->init(x, y)) goto Error;
-	if (!renderer->init(viewport->getWindowHandle())) goto Error;
+	if (!engineViewport->init(x, y)) return false;
+	if (!engineRenderer->init(engineViewport->getWindowHandle())) return false;
+	if (!engineMemoryManager->init()) return false;
 
-	DEBUG_OUT("Engine initialization success\n", outputOptions::None);
+	DEBUG_OUT("Engine initialization success\n", outputOptions::none);
 	return true;
-
-Error:
-	DEBUG_OUT("Engine initialization failure\n", outputOptions::Error);
-	return false;
 
 }
 
@@ -185,3 +186,18 @@ void athenaEngine::killProgram() {
 		sandboxCrashCallback();
 
 };
+
+void* operator new(size_t size) {
+
+	if (void* mem = memoryManager::getMemoryManager()->malloc(size))
+		return mem;
+	throw std::bad_alloc();
+
+};
+
+void operator delete(void* mem) {
+
+	memoryManager::getMemoryManager()->free(mem);
+
+};
+

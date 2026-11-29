@@ -20,6 +20,7 @@
 
 #endif // ifdef _WIN32s
 
+#include "object/memoryManager.h"
 #include "renderer/renderer.h"
 #include "viewport/viewport.h"
 
@@ -37,8 +38,9 @@ public:
 
 private:
 
-	viewport* viewport;
-	baseRenderer* renderer;
+	memoryManager* engineMemoryManager;
+	viewport* engineViewport;
+	baseRenderer* engineRenderer;
 
 	athenaEngine();
 

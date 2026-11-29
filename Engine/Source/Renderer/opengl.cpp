@@ -11,13 +11,13 @@ bool openGLRenderer::init(SDL_Window* WindowHandle) {
 	if(!SDL_GL_MakeCurrent(windowHandle, GLContext)) goto Error;
 	gladLoadGL((GLADloadfunc)SDL_GL_GetProcAddress);
 
-	DEBUG_OUT("OpenGL initialization success\n", outputOptions::None);
+	DEBUG_OUT("OpenGL initialization success\n", outputOptions::none);
 
 	return true;
 
 Error:
 	SDL_Quit();
-	DEBUG_OUT("OpenGL init failed, %s\n", outputOptions::Error, SDL_GetError());
+	DEBUG_OUT("OpenGL init failed, %s\n", outputOptions::error, SDL_GetError());
 	return false;
 
 }

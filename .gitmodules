@@ -7,3 +7,6 @@
 [submodule "Engine/External/glm"]
 	path = Engine/External/glm
 	url = https://github.com/g-truc/glm
+[submodule "Engine/External/mimalloc"]
+	path = Engine/External/mimalloc
+	url = https://github.com/microsoft/mimalloc

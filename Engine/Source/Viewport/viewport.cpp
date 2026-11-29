@@ -14,13 +14,13 @@ bool viewport::init(int x, int y) {
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 6);
 	SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
 
-	DEBUG_OUT("Viewport initialization success\n", outputOptions::None);
+	DEBUG_OUT("Viewport initialization success\n", outputOptions::none);
 
 	return true;
 
 Error:
 	SDL_Quit();
-	DEBUG_OUT("Viewport init failed, %s\n", outputOptions::Error, SDL_GetError());
+	DEBUG_OUT("Viewport init failed, %s\n", outputOptions::error, SDL_GetError());
 	return false;
 
 }

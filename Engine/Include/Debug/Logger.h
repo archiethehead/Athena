@@ -6,9 +6,9 @@
 
 enum class outputOptions : uint8_t {
 
-	None,
-	Warning,
-	Error
+	none,
+	warning,
+	error
 
 };
 

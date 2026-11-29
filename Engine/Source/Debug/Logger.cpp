@@ -76,9 +76,9 @@ void logger::formattedOutput(Log* currentLog) {
 
 	char outputBuffer[LOG_SIZE] = {0};
 
-	if (currentLog->option != outputOptions::None) {
+	if (currentLog->option != outputOptions::none) {
 
-		const char* prefix = (currentLog->option == outputOptions::Error) ? "ERROR: " : "WARNING: ";
+		const char* prefix = (currentLog->option == outputOptions::error) ? "ERROR: " : "WARNING: ";
 		size_t prefixLen = strlen(prefix);
 		memcpy_s(outputBuffer + prefixLen, LOG_SIZE, currentLog->log, currentLog->len);
 		memcpy_s(outputBuffer, LOG_SIZE, prefix, prefixLen);
