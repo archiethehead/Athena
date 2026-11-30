@@ -2,7 +2,7 @@
 #include "renderer/opengl.h"
 #include "SDL3/SDL.h"
 
-baseRenderer::graphicsAPI baseRenderer::currentGraphicsAPI = baseRenderer::graphicsAPI::OpenGL;
+baseRenderer::graphicsAPI baseRenderer::currentGraphicsAPI = baseRenderer::graphicsAPI::opengl;
 
 baseRenderer* baseRenderer::createRenderer() {
 
@@ -12,7 +12,7 @@ baseRenderer* baseRenderer::createRenderer() {
 
 		switch (baseRenderer::currentGraphicsAPI) {
 
-		case baseRenderer::graphicsAPI::OpenGL:
+		case baseRenderer::graphicsAPI::opengl:
 
 			rendererSingleton = new openGLRenderer();
 

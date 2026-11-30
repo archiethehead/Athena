@@ -1,15 +1,15 @@
 #pragma once
 
 #include <cstdint>
+#include "script/script.h"
 
 class athenaObject {
 
 public:
-	
-	uint64_t id;
+
 
 	athenaObject();
-	~athenaObject() = default;
+	virtual ~athenaObject() = default;
 
 	void queueDelete();
 	void dequeueDelete();
@@ -20,6 +20,8 @@ public:
 private:
 
 	bool deleteQueued = false;
+	uint64_t id;
+	script objectScript;
 
 	uint64_t setid();
 

@@ -18,6 +18,8 @@
     <ClInclude Include="Include\Debug\logger.h" />
     <ClInclude Include="Include\Object\athenaObject.h" />
     <ClInclude Include="include\object\memoryManager.h" />
+    <ClInclude Include="include\object\script\script.h" />
+    <ClInclude Include="include\object\actor\actor.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\engine.cpp">
@@ -30,5 +32,7 @@
     <ClCompile Include="Source\debug\logger.cpp" />
     <ClCompile Include="Source\Object\athenaObject.cpp" />
     <ClCompile Include="source\object\memoryManager.cpp" />
+    <ClCompile Include="source\object\script\script.cpp" />
+    <ClCompile Include="source\object\actor\actor.cpp" />
   </ItemGroup>
 </Project>

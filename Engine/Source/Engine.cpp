@@ -204,9 +204,23 @@ void* operator new(size_t size) {
 
 };
 
+void* operator new[](size_t size) {
+
+	if (void* mem = memoryManager::getMemoryManager()->memmalloc(size))
+		return mem;
+	abort();
+
+}
+
 #pragma warning(pop)
 
 void operator delete(void* mem) {
+
+	memoryManager::getMemoryManager()->memfree(mem);
+
+};
+
+void operator delete[](void* mem) {
 
 	memoryManager::getMemoryManager()->memfree(mem);
 

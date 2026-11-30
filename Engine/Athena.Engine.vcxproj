@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="include\object\actor\actor.h" />
     <ClInclude Include="Include\Debug\logger.h" />
     <ClInclude Include="Include\engine.h" />
     <ClInclude Include="Include\renderer\openGL.h" />
@@ -26,9 +27,12 @@
     <ClInclude Include="Include\viewport\viewport.h" />
     <ClInclude Include="Include\Object\athenaObject.h" />
     <ClInclude Include="include\object\memoryManager.h" />
+    <ClInclude Include="include\object\script\script.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="source\object\actor\actor.cpp" />
     <ClCompile Include="External\GLAD\src\gl.c" />
+    <ClCompile Include="source\object\script\script.cpp" />
     <ClCompile Include="source\object\memoryManager.cpp" />
     <ClCompile Include="Source\Object\athenaObject.cpp" />
     <ClCompile Include="Source\debug\logger.cpp" />

@@ -16,6 +16,8 @@ void athenaObject::dequeueDelete() {
 
 void athenaObject::forceDelete() {
 
+	delete this;
+
 }
 
 bool athenaObject::isDeleteQueued() {
@@ -23,8 +25,6 @@ bool athenaObject::isDeleteQueued() {
 	return deleteQueued;
 
 }
-
-
 
 uint64_t athenaObject::setid() {
 

@@ -12,9 +12,9 @@ public:
 	virtual void beginFrame() {};
 	virtual void endFrame() {};
 
-	enum graphicsAPI: char {
+	enum graphicsAPI : char {
 
-		OpenGL
+		opengl
 
 	};
 
