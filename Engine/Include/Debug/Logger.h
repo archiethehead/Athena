@@ -45,7 +45,7 @@ private:
 	Log logBuffer[LOG_BUFFER_SIZE] = {};
 	alignas(64) std::atomic<size_t> tail;
 	alignas(64) std::atomic<size_t> head;
-	std::thread m_LoggerListener;
+	std::thread loggerListenerThread;
 
 	logger();
 	void listenLoop();

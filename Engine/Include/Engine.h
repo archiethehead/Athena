@@ -18,7 +18,7 @@
 
 	#define DLL_LINK
 
-#endif // ifdef _WIN32s
+#endif // ifdef _WIN32
 
 #include "object/memoryManager.h"
 #include "renderer/renderer.h"

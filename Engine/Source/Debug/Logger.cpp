@@ -5,14 +5,14 @@
 
 logger::logger() {
 
-	m_LoggerListener = std::thread(&logger::listenLoop, this);
+	loggerListenerThread = std::thread(&logger::listenLoop, this);
 
 }
 
 logger::~logger() {
 
-	if (m_LoggerListener.joinable())
-		m_LoggerListener.join();
+	if (loggerListenerThread.joinable())
+		loggerListenerThread.join();
 
 }
 

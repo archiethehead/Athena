@@ -12,9 +12,9 @@
 #include <string>
 
 
-athenaEngine::athenaEngine() :	engineViewport(viewport::getViewport()),
-								engineRenderer(baseRenderer::createRenderer()),
-								engineMemoryManager(memoryManager::getMemoryManager()){
+athenaEngine::athenaEngine() :	engineMemoryManager(memoryManager::getMemoryManager()),
+								engineViewport(viewport::getViewport()),
+								engineRenderer(baseRenderer::createRenderer()) {
 
 #ifdef _WIN32
 
@@ -49,9 +49,15 @@ bool athenaEngine::init(int x, int y) {
 	DEBUG_OUT("ATHENA ENGINE\n", outputOptions::none);
 	DEBUG_OUT("\nInitializing Engine\n", outputOptions::none);
 
+	printf("%zu\n", engineMemoryManager->getObjectsAllocated());
+
 	if (!engineViewport->init(x, y)) return false;
 	if (!engineRenderer->init(engineViewport->getWindowHandle())) return false;
 	if (!engineMemoryManager->init()) return false;
+
+	athenaEngine* a = new athenaEngine;
+
+	printf("%zu\n", engineMemoryManager->getObjectsAllocated());
 
 	DEBUG_OUT("Engine initialization success\n", outputOptions::none);
 	return true;
@@ -187,17 +193,21 @@ void athenaEngine::killProgram() {
 
 };
 
+#pragma warning(push)
+#pragma warning(disable: 28251)
+
 void* operator new(size_t size) {
 
-	if (void* mem = memoryManager::getMemoryManager()->malloc(size))
+	if (void* mem = memoryManager::getMemoryManager()->memmalloc(size))
 		return mem;
-	throw std::bad_alloc();
+	abort();
 
 };
+
+#pragma warning(pop)
 
 void operator delete(void* mem) {
 
-	memoryManager::getMemoryManager()->free(mem);
+	memoryManager::getMemoryManager()->memfree(mem);
 
 };
-
