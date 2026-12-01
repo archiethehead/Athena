@@ -20,16 +20,16 @@ public:
 	void* memmalloc(size_t size);
 	void memfree(void* mem);
 
-	bool deleteQueuedFrees(actor* rootObject);
-	void deleteChildren(actor* parent);
+	bool searchForQueuedDeletes(actor* rootObject);
+	void recursiveDeleteActors(actor* parent);
 
 private:
 
 	memoryManager() = default;
 
-	static constexpr size_t reservedMemoryGigabytes = 2;
-
 	size_t bytesAllocated = 0;
 	size_t objectsAllocated = 0;
+
+	static constexpr size_t reservedMemoryGigabytes = 2;
 
 };

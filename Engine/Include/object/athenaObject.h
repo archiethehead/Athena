@@ -15,7 +15,7 @@ public:
 
 	void queueDelete();
 	void dequeueDelete();
-	void forceDelete();
+	virtual void forceDelete();
 	void updateObject();
 	bool isDeleteQueued();
 

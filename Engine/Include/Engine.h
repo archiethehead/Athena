@@ -42,6 +42,8 @@ private:
 	viewport* engineViewport;
 	baseRenderer* engineRenderer;
 
+	actor* rootActor;
+
 	athenaEngine();
 
 #ifdef _WIN32

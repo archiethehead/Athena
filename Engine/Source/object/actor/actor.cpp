@@ -20,6 +20,12 @@ actor::~actor() {
 
 }
 
+void actor::forceDelete() {
+
+	recursiveDeleteActors(this);
+
+}
+
 actor* actor::getParent() {
 	
 	return parentActor;
@@ -70,3 +76,19 @@ void actor::deleteChildByID(uint64_t childID) {
 
 }
 
+void actor::recursiveDeleteActors(actor* rootObject) {
+
+	while (rootObject->getChildCount() > 0) {
+
+		recursiveDeleteActors(rootObject->getChild(0));
+
+	}
+
+	printf("Deleting Object %llu\n", rootObject->getID());
+
+	if (rootObject->getParent() != nullptr)
+		rootObject->getParent()->deleteChildByID(rootObject->getID());
+
+	delete rootObject;
+
+}

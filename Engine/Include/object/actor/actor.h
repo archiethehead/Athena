@@ -10,6 +10,7 @@ public:
 	actor();
 	actor(actor* parent);
 	virtual ~actor();
+	virtual void forceDelete();
 
 	actor* getParent();
 	size_t getChildCount();
@@ -21,6 +22,7 @@ public:
 
 private:
 
+	void recursiveDeleteActors(actor* rootObject);
 	std::vector<actor*> childActors;
 	actor* parentActor;
 

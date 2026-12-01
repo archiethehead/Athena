@@ -16,7 +16,7 @@ public:
 
 	};
 
-	scriptType type;
+	scriptType type = cpp;
 
 	enum functionName : char {
 
