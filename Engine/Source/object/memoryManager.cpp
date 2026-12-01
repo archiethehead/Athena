@@ -52,6 +52,45 @@ void memoryManager::memfree(void* mem) {
 
 }
 
+bool memoryManager::deleteQueuedFrees(actor* rootObject) {
+
+	if (rootObject->isDeleteQueued()) {
+	
+		deleteChildren(rootObject);
+		return true;
+	
+	}
+
+	for (int i = 0; i < rootObject->getChildCount(); i++) {
+	
+		bool wasDeleted = deleteQueuedFrees(rootObject->getChild(i));
+
+		if (wasDeleted)
+			i--;
+
+	}
+
+	return false;
+
+}
+
+void memoryManager::deleteChildren(actor* rootObject) {
+
+	while (rootObject->getChildCount() > 0) {
+
+		deleteChildren(rootObject->getChild(0));
+
+	}
+
+	printf("Deleting Object %llu\n", rootObject->getID());
+
+	if (rootObject->getParent() != nullptr)
+		rootObject->getParent()->deleteChildByID(rootObject->getID());
+		
+	delete rootObject;
+
+}
+
 size_t memoryManager::getBytesAllocated() {
 	
 	return bytesAllocated;

@@ -1,6 +1,7 @@
 #include "engine.h"
 #include "debug/logger.h"
 #include "SDL3/SDL_messagebox.h"
+#include "object/actor/actor.h"
 #include <csignal>
 
 #if ((defined _MSVC_LANG) && (_MSVC_LANG == 202302L) && (defined _DEBUG))
@@ -11,6 +12,7 @@
 
 #include <string>
 
+actor a;
 
 athenaEngine::athenaEngine() :	engineMemoryManager(memoryManager::getMemoryManager()),
 								engineViewport(viewport::getViewport()),
@@ -49,18 +51,22 @@ bool athenaEngine::init(int x, int y) {
 	DEBUG_OUT("ATHENA ENGINE\n", outputOptions::none);
 	DEBUG_OUT("\nInitializing Engine\n", outputOptions::none);
 
-	printf("%zu\n", engineMemoryManager->getObjectsAllocated());
-
 	if (!engineViewport->init(x, y)) return false;
 	if (!engineRenderer->init(engineViewport->getWindowHandle())) return false;
 	if (!engineMemoryManager->init()) return false;
 
-	athenaEngine* a = new athenaEngine;
+	actor* a = new actor();
+	actor* b = new actor(a);
+	actor* c = new actor(a);
 
-	printf("%zu\n", engineMemoryManager->getObjectsAllocated());
+	a->queueDelete();
+
+	engineMemoryManager->deleteQueuedFrees(a);
 
 	DEBUG_OUT("Engine initialization success\n", outputOptions::none);
 	return true;
+
+
 
 }
 

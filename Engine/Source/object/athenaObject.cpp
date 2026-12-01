@@ -2,6 +2,10 @@
 
 athenaObject::athenaObject() : id(setid()) {}
 
+uint64_t athenaObject::getID() {
+    return id;
+}
+
 void athenaObject::queueDelete() {
 
 	deleteQueued = true;

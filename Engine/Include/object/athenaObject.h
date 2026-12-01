@@ -11,6 +11,8 @@ public:
 	athenaObject();
 	virtual ~athenaObject() = default;
 
+	uint64_t getID();
+
 	void queueDelete();
 	void dequeueDelete();
 	void forceDelete();

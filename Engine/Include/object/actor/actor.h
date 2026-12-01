@@ -9,12 +9,19 @@ public:
 
 	actor();
 	actor(actor* parent);
-	virtual ~actor() = default;
+	virtual ~actor();
 
-	std::vector<actor> childActors;
-	actor* parentActor;
+	actor* getParent();
+	size_t getChildCount();
+	actor* getChild(size_t index);
+
+	void reparent(actor* newParent);
+	void addChild(actor* newChild);
+	void deleteChildByID(uint64_t childID);
 
 private:
 
+	std::vector<actor*> childActors;
+	actor* parentActor;
 
 };

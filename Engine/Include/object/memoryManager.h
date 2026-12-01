@@ -1,8 +1,13 @@
 #pragma once
 
+#include "actor/actor.h"
+
 class memoryManager {
 
 public:
+
+	size_t getBytesAllocated();
+	size_t getObjectsAllocated();
 
 	bool init();
 
@@ -15,8 +20,8 @@ public:
 	void* memmalloc(size_t size);
 	void memfree(void* mem);
 
-	size_t getBytesAllocated();
-	size_t getObjectsAllocated();
+	bool deleteQueuedFrees(actor* rootObject);
+	void deleteChildren(actor* parent);
 
 private:
 

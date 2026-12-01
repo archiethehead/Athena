@@ -4,12 +4,69 @@ actor::actor() {
 
 	parentActor = nullptr;
 	childActors.reserve(sizeof(actor) * 10);
-
+	printf("Allocating Object %llu\n", this->getID());
 
 }
 
 actor::actor(actor* parent) {
 
-	parentActor = parent;
+	this->reparent(parent);
+	childActors.reserve(sizeof(actor) * 10);
+	printf("Allocating Object %llu\n", this->getID());
 
 }
+
+actor::~actor() {
+
+}
+
+actor* actor::getParent() {
+	
+	return parentActor;
+
+}
+
+size_t actor::getChildCount() {
+	
+	return childActors.size();
+
+}
+
+actor* actor::getChild(size_t index) {
+
+	if (index + 1 > childActors.size() || index < 0)
+		return nullptr;
+	
+	return (childActors[index]);
+
+}
+
+void actor::reparent(actor* newParent) {
+
+	parentActor = newParent;
+	parentActor->addChild(this);
+
+}
+
+void actor::addChild(actor* newChild) {
+
+	childActors.push_back(newChild);
+
+}
+
+void actor::deleteChildByID(uint64_t childID) {
+
+	for (int i = 0; i < childActors.size(); i++) {
+	
+		if (childActors[i]->getID() == childID) {
+		
+			std::swap(childActors[i], childActors.back());
+			childActors.pop_back();
+			return;
+
+		}
+
+	}
+
+}
+
