@@ -20,6 +20,8 @@
     <ClInclude Include="include\object\memoryManager.h" />
     <ClInclude Include="include\object\script\script.h" />
     <ClInclude Include="include\object\actor\actor.h" />
+    <ClInclude Include="include\object\actor\3d\actor3d.h" />
+    <ClInclude Include="source\object\actor\3d\actor3d.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\engine.cpp">
@@ -30,9 +32,11 @@
     <ClCompile Include="Source\viewport\viewport.cpp" />
     <ClCompile Include="External\GLAD\src\gl.c" />
     <ClCompile Include="Source\debug\logger.cpp" />
-    <ClCompile Include="Source\Object\athenaObject.cpp" />
+    <ClCompile Include="source\object\athenaObject.cpp" />
     <ClCompile Include="source\object\memoryManager.cpp" />
     <ClCompile Include="source\object\script\script.cpp" />
     <ClCompile Include="source\object\actor\actor.cpp" />
+    <ClCompile Include="source\maths\transform3d.cpp" />
+    <ClCompile Include="include\maths\maths.h" />
   </ItemGroup>
 </Project>

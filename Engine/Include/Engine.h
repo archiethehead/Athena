@@ -42,7 +42,7 @@ private:
 	viewport* engineViewport;
 	baseRenderer* engineRenderer;
 
-	actor* rootActor;
+	actor* sceneRoot;
 
 	athenaEngine();
 
