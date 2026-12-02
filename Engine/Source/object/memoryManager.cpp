@@ -54,6 +54,9 @@ void memoryManager::memfree(void* mem) {
 
 bool memoryManager::searchForQueuedDeletes(actor* rootObject) {
 
+	if (rootObject == nullptr)
+		return false;
+
 	if (rootObject->isDeleteQueued()) {
 	
 		rootObject->forceDelete();

@@ -12,8 +12,6 @@
 
 #include <string>
 
-actor a;
-
 athenaEngine::athenaEngine() :	engineMemoryManager(memoryManager::getMemoryManager()),
 								engineViewport(viewport::getViewport()),
 								engineRenderer(baseRenderer::createRenderer()),

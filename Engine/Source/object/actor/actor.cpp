@@ -10,6 +10,9 @@ actor::actor() {
 
 actor::actor(actor* parent) {
 
+	if (parent == nullptr)
+		abort();
+
 	this->reparent(parent);
 	childActors.reserve(sizeof(actor) * 10);
 	printf("Allocating Object %llu\n", this->getID());
@@ -49,12 +52,18 @@ actor* actor::getChild(size_t index) {
 
 void actor::reparent(actor* newParent) {
 
+	if (newParent == nullptr)
+		abort();
+
 	parentActor = newParent;
 	parentActor->addChild(this);
 
 }
 
 void actor::addChild(actor* newChild) {
+
+	if (newChild == nullptr)
+		abort();
 
 	childActors.push_back(newChild);
 
@@ -77,6 +86,9 @@ void actor::deleteChildByID(uint64_t childID) {
 }
 
 void actor::recursiveDeleteActors(actor* rootObject) {
+
+	if (rootObject == nullptr)
+		return;
 
 	while (rootObject->getChildCount() > 0) {
 

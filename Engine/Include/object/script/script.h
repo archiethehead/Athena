@@ -16,7 +16,7 @@ public:
 
 	};
 
-	scriptType type = cpp;
+	scriptType type = scriptType::cpp;
 
 	enum functionName : char {
 
@@ -27,6 +27,13 @@ public:
 
 	};
 
+	const char* getFunctionString(functionName name);
+
+	virtual void call(char* name) {};
+	virtual bool init() { return false; };
+
+private:
+
 	static inline const char* functionNameLookupTable[4] = {
 
 		"ready",
@@ -35,11 +42,5 @@ public:
 		"input"
 
 	};
-
-	virtual bool init() { return false; };
-
-	scriptFunction getFunction(char* name);
-
-private:
 
 };
