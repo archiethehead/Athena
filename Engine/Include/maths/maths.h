@@ -49,3 +49,13 @@ private:
 	quaternion rotation;
 
 };
+
+struct vertex {
+
+	vertex() = default;
+	~vertex() = default;
+
+	vector3 position;
+	vector3 colour;
+
+};

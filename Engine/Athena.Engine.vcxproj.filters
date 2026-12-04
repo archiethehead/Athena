@@ -22,6 +22,7 @@
     <ClInclude Include="include\object\actor\actor.h" />
     <ClInclude Include="include\object\actor\3d\actor3d.h" />
     <ClInclude Include="source\object\actor\3d\actor3d.cpp" />
+    <ClInclude Include="Include\object\actor\3d\mesh.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\engine.cpp">
@@ -38,5 +39,6 @@
     <ClCompile Include="source\object\actor\actor.cpp" />
     <ClCompile Include="source\maths\transform3d.cpp" />
     <ClCompile Include="include\maths\maths.h" />
+    <ClCompile Include="Source\object\actor\3d\mesh.cpp" />
   </ItemGroup>
 </Project>
