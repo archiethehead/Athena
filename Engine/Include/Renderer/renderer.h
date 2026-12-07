@@ -26,7 +26,7 @@ public:
 	static graphicsAPI currentGraphicsAPI;
 	static baseRenderer* createRenderer();
 
-	void queueRender(mesh* mesh);
+	void queueRenderTask(mesh* mesh);
 
 private:
 
@@ -37,6 +37,9 @@ private:
 
 	};
 
+	// Compiler limit for array size is 2GB exactly, which overlows by 1 with standard exponent maths,
+	// so we subtract one or the compiler will throw an error for the render buffer.
+
 	static constexpr size_t RENDER_BUFFER_SIZE = (memoryManager::GIGABYTE(2) / sizeof(renderTask)) - 1;
 	static constexpr size_t RENDER_QUEUE_BUFFER_MASK = RENDER_BUFFER_SIZE - 1;
 
@@ -45,6 +48,7 @@ private:
 	alignas(64) std::atomic<size_t> head;
 	std::thread rendererListenerThread;
 
-	virtual void listenLoop() {};
+	void listenLoop();
+	virtual void draw(mesh* meshToRender) {};
 
 };

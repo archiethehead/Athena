@@ -16,7 +16,6 @@ baseRenderer* baseRenderer::createRenderer() {
 
 			rendererSingleton = new openGLRenderer();
 
-
 		}
 
 	}
@@ -25,10 +24,29 @@ baseRenderer* baseRenderer::createRenderer() {
 
 }
 
-void baseRenderer::queueRender(mesh* mesh) {
+void baseRenderer::queueRenderTask(mesh* mesh) {
 
 	size_t currentHead = (head++) & RENDER_QUEUE_BUFFER_MASK;
 	renderBuffer[currentHead].meshPtr = mesh;
 	renderBuffer[currentHead].isReady = true;
+
+}
+
+void baseRenderer::listenLoop() {
+
+	while (true) {
+	
+		if (!renderBuffer[tail & RENDER_QUEUE_BUFFER_MASK].isReady) {
+		
+			std::this_thread::yield();
+			continue;
+		
+		}
+
+		mesh* currentMesh = renderBuffer[tail & RENDER_QUEUE_BUFFER_MASK].meshPtr;
+		draw(currentMesh);
+		tail++;
+	
+	}
 
 }

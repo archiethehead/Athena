@@ -55,7 +55,7 @@ void logger::flush() {
 
 void logger::listenLoop() {
 
-	while (1) {
+	while (true) {
 	
 		if (!logBuffer[tail & LOG_BUFFER_MASK].isReady) {
 		
