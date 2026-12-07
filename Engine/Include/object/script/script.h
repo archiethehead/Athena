@@ -27,10 +27,10 @@ public:
 
 	};
 
-	virtual const char* getFunctionString(functionName name) {};
+	virtual const char* getFunctionString(functionName name) { return nullptr; }
 
-	virtual void call(char* name) {};
-	virtual bool init() { return false; };
+	virtual void call(char* name) {}
+	virtual bool init() { return false; }
 
 private:
 

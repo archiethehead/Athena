@@ -24,3 +24,11 @@ baseRenderer* baseRenderer::createRenderer() {
 	return rendererSingleton;
 
 }
+
+void baseRenderer::queueRender(mesh* mesh) {
+
+	size_t currentHead = (head++) & RENDER_QUEUE_BUFFER_MASK;
+	renderBuffer[currentHead].meshPtr = mesh;
+	renderBuffer[currentHead].isReady = true;
+
+}

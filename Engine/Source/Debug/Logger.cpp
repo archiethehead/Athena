@@ -33,7 +33,7 @@ void logger::out(const char* format, outputOptions option, ...) {
 	logBuffer[currentHead].len = vsnprintf(logBuffer[currentHead].log, sizeof(logBuffer[currentHead].log), format, args);
 	va_end(args);
 
-	logBuffer[currentHead].IsReady = true;
+	logBuffer[currentHead].isReady = true;
 
 }
 
@@ -41,9 +41,9 @@ void logger::flush() {
 
 	while (tail < head) {
 		
-		Log* currentLog = &(logBuffer[tail & LOG_BUFFER_MASK]);
+		log* currentLog = &(logBuffer[tail & LOG_BUFFER_MASK]);
 		
-		if (!currentLog->IsReady)
+		if (!currentLog->isReady)
 			continue;
 
 		formattedOutput(currentLog);
@@ -57,14 +57,14 @@ void logger::listenLoop() {
 
 	while (1) {
 	
-		if (!logBuffer[tail & LOG_BUFFER_MASK].IsReady) {
+		if (!logBuffer[tail & LOG_BUFFER_MASK].isReady) {
 		
 			std::this_thread::yield();
 			continue;
 
 		}
 
-		Log* currentLog = &(logBuffer[tail & LOG_BUFFER_MASK]);
+		log* currentLog = &(logBuffer[tail & LOG_BUFFER_MASK]);
 		formattedOutput(currentLog);
 		tail++;
 
@@ -72,7 +72,7 @@ void logger::listenLoop() {
 
 }
 
-void logger::formattedOutput(Log* currentLog) {
+void logger::formattedOutput(log* currentLog) {
 
 	char outputBuffer[LOG_SIZE] = {0};
 

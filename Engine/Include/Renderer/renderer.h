@@ -1,5 +1,10 @@
 #pragma once
 
+#include <atomic>
+#include <thread>
+#include "object/actor/3d/mesh.h"
+#include "object/memoryManager.h"
+
 struct SDL_Window;
 
 class baseRenderer {
@@ -20,5 +25,26 @@ public:
 
 	static graphicsAPI currentGraphicsAPI;
 	static baseRenderer* createRenderer();
+
+	void queueRender(mesh* mesh);
+
+private:
+
+	struct renderTask {
+
+		mesh* meshPtr;
+		std::atomic<bool> isReady = false;
+
+	};
+
+	static constexpr size_t RENDER_BUFFER_SIZE = (memoryManager::GIGABYTE(2) / sizeof(renderTask)) - 1;
+	static constexpr size_t RENDER_QUEUE_BUFFER_MASK = RENDER_BUFFER_SIZE - 1;
+
+	renderTask renderBuffer[RENDER_BUFFER_SIZE];
+	alignas(64) std::atomic<size_t> tail;
+	alignas(64) std::atomic<size_t> head;
+	std::thread rendererListenerThread;
+
+	virtual void listenLoop() {};
 
 };

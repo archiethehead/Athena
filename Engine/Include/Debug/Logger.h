@@ -20,10 +20,6 @@ enum class outputOptions : uint8_t {
 class logger {
 
 public:
-
-	static constexpr size_t LOG_BUFFER_SIZE = 1024;
-	static constexpr size_t LOG_BUFFER_MASK = LOG_BUFFER_SIZE - 1;
-	static constexpr size_t LOG_SIZE = 256;
 	
 	~logger();
 	static logger& getLogger();
@@ -33,23 +29,27 @@ public:
 
 private:
 
-	struct Log {
+	static constexpr size_t LOG_BUFFER_SIZE = 1024;
+	static constexpr size_t LOG_BUFFER_MASK = LOG_BUFFER_SIZE - 1;
+	static constexpr size_t LOG_SIZE = 256;
+
+	struct log {
 
 		outputOptions option;
 		size_t len;
 		char log[LOG_SIZE];
-		std::atomic<bool> IsReady = false;
+		std::atomic<bool> isReady = false;
 
 	};
 
-	Log logBuffer[LOG_BUFFER_SIZE] = {};
+	log logBuffer[LOG_BUFFER_SIZE];
 	alignas(64) std::atomic<size_t> tail;
 	alignas(64) std::atomic<size_t> head;
 	std::thread loggerListenerThread;
 
 	logger();
 	void listenLoop();
-	void formattedOutput(Log* CurrentLog);
+	void formattedOutput(log* CurrentLog);
 
 };
 

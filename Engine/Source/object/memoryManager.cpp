@@ -4,7 +4,7 @@
 
 bool memoryManager::init() {
 
-	if (mi_reserve_os_memory(gigabyte(reservedMemoryGigabytes), false, true)) {
+	if (mi_reserve_os_memory(GIGABYTE(RESERVED_MEMORY_GIGABYTES), false, true)) {
 
 		DEBUG_OUT("Failed to reserve memory pool\n", outputOptions::error);
 		return false;
@@ -15,18 +15,6 @@ bool memoryManager::init() {
 	mi_option_disable(mi_option_limit_os_alloc);
 	return true;
 
-}
-
-constexpr size_t memoryManager::gigabyte(size_t bytes) {
-	return bytes << 30;
-}
-
-constexpr size_t memoryManager::megabyte(size_t bytes) {
-	return bytes << 20;
-}
-
-constexpr size_t memoryManager::kilobyte(size_t bytes) {
-	return bytes << 10;
 }
 
 memoryManager* memoryManager::getMemoryManager() {

@@ -6,6 +6,7 @@
 class mesh : public actor3d {
 
 public:
+
 	std::vector<vertex> vertices;
 	std::vector<uint16_t> indices;
 

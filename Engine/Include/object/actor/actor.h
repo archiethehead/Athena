@@ -9,8 +9,8 @@ public:
 
 	actor();
 	actor(actor* parent);
-	virtual ~actor();
-	virtual void forceDelete();
+	virtual ~actor() override;
+	virtual void forceDelete() override;
 
 	actor* getParent();
 	size_t getChildCount();
