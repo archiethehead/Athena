@@ -31,9 +31,13 @@ athenaEngine::athenaEngine() :	engineMemoryManager(memoryManager::getMemoryManag
 };
 
 void athenaEngine::update(float fDelta) {
+
+	engineRenderer->beginFrame();
 	
 	static float time = 0.0f;
 	time += fDelta;
+
+	engineRenderer->endFrame();	
 
 	engineMemoryManager->searchForQueuedDeletes(sceneRoot);
 
@@ -54,16 +58,8 @@ bool athenaEngine::init(int x, int y) {
 	if (!engineRenderer->init(engineViewport->getWindowHandle())) return false;
 	if (!engineMemoryManager->init()) return false;
 
-	actor* b = new actor(sceneRoot);
-	actor* c = new actor(b);
-	actor* d = new actor(sceneRoot);
-
-	b->queueDelete();
-
 	DEBUG_OUT("Engine initialization success\n", outputOptions::none);
 	return true;
-
-
 
 }
 

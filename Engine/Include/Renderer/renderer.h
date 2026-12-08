@@ -7,15 +7,24 @@
 
 struct SDL_Window;
 
+struct gpuHandle {
+
+	bool isUploaded = false;
+	virtual ~gpuHandle() = default;
+
+};
+
 class baseRenderer {
 
 public:
+
+	virtual gpuHandle* getGPUHandle() = 0;
 	
 	virtual bool init(SDL_Window* windowHandle) { return false; }
 
-	virtual void clearColour() {};
-	virtual void beginFrame() {};
-	virtual void endFrame() {};
+	virtual void clearColour() = 0;
+	virtual void beginFrame() = 0;
+	virtual void endFrame() = 0;
 
 	enum graphicsAPI : char {
 
@@ -26,7 +35,11 @@ public:
 	static graphicsAPI currentGraphicsAPI;
 	static baseRenderer* createRenderer();
 
-	void queueRenderTask(mesh* mesh);
+	void queueRenderTask(mesh* meshToQueue);
+
+protected:
+	baseRenderer();
+	~baseRenderer();
 
 private:
 
@@ -49,6 +62,6 @@ private:
 	std::thread rendererListenerThread;
 
 	void listenLoop();
-	virtual void draw(mesh* meshToRender) {};
+	virtual void draw(mesh* meshToRender) = 0;
 
 };

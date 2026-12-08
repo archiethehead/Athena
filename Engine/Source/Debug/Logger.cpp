@@ -94,7 +94,6 @@ void logger::formattedOutput(log* currentLog) {
 		OutputDebugStringA(outputBuffer);
 
 	else
-		//	printf_s("%s", CurrentLog->Log);
 		fputs(outputBuffer, stdout);
 
 #else

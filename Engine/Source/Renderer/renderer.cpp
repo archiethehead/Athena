@@ -1,6 +1,7 @@
 #include "renderer/renderer.h"
 #include "renderer/opengl.h"
 #include "SDL3/SDL.h"
+#include "debug/logger.h"
 
 baseRenderer::graphicsAPI baseRenderer::currentGraphicsAPI = baseRenderer::graphicsAPI::opengl;
 
@@ -24,11 +25,24 @@ baseRenderer* baseRenderer::createRenderer() {
 
 }
 
-void baseRenderer::queueRenderTask(mesh* mesh) {
+void baseRenderer::queueRenderTask(mesh* meshToQueue) {
 
 	size_t currentHead = (head++) & RENDER_QUEUE_BUFFER_MASK;
-	renderBuffer[currentHead].meshPtr = mesh;
+	renderBuffer[currentHead].meshPtr = meshToQueue;
 	renderBuffer[currentHead].isReady = true;
+
+}
+
+baseRenderer::baseRenderer() {
+
+	rendererListenerThread = std::thread(&baseRenderer::listenLoop, this);
+
+}
+
+baseRenderer::~baseRenderer() {
+
+	if (rendererListenerThread.joinable())
+		rendererListenerThread.join();
 
 }
 
