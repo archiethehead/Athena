@@ -59,6 +59,7 @@ void baseRenderer::listenLoop() {
 
 		mesh* currentMesh = renderBuffer[tail & RENDER_QUEUE_BUFFER_MASK].meshPtr;
 		draw(currentMesh);
+		renderBuffer[tail & RENDER_QUEUE_BUFFER_MASK].isReady = false;
 		tail++;
 	
 	}

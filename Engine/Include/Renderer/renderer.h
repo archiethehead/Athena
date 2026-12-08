@@ -20,7 +20,7 @@ public:
 
 	virtual gpuHandle* getGPUHandle() = 0;
 	
-	virtual bool init(SDL_Window* windowHandle) { return false; }
+	virtual bool init(SDL_Window* windowHandle) = 0;
 
 	virtual void clearColour() = 0;
 	virtual void beginFrame() = 0;

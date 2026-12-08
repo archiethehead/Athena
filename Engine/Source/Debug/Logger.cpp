@@ -66,6 +66,7 @@ void logger::listenLoop() {
 
 		log* currentLog = &(logBuffer[tail & LOG_BUFFER_MASK]);
 		formattedOutput(currentLog);
+		currentLog->isReady = false;
 		tail++;
 
 	}

@@ -1,5 +1,6 @@
 #include "delta.h"
 #include "engine.h"
+
 #ifdef _WIN32
 
 	#ifndef _DEBUG
@@ -22,8 +23,6 @@ int main() {
 	engine.setCrashCallback(crash);
 
 	if (!engine.init(540, 480)) return -1;
-
-
 
 	while (true) {
 
