@@ -2,14 +2,13 @@
 
 #include <chrono>
 
-constexpr float MILLISECONDS_IN_SECONDS = 1000.0f;
-
-class CDelta {
+class delta {
 
 private:
-	static long long s_llLastFrameUnixEpochMilliseconds;
+	static long long lastFrameUnixEpochMilliseconds;
 
 public:
-	static float GetDeltaTime();
+	static constexpr float MILLISECONDS_IN_SECONDS = 1000.0f;
+	static float getDeltaTime();
 
 };

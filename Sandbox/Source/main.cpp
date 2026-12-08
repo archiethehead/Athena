@@ -10,7 +10,7 @@
 
 #endif // ifdef _WIN32
 
-void crash() {
+static void crash() {
 
 	exit(EXIT_FAILURE);
 
@@ -27,7 +27,7 @@ int main() {
 
 	while (true) {
 
-		engine.update(CDelta::GetDeltaTime());
+		engine.update(delta::getDeltaTime());
 
 	}
 
