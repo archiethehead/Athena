@@ -8,3 +8,9 @@ mesh::mesh() {
 	indices.reserve(PREALLOCATED_BUFFER_SIZE_BYTES);
 
 }
+
+athenaObject::objectEditData* mesh::getObjectData() {
+    return nullptr;
+}
+
+void mesh::setObjectData(objectEditData* newData) {}

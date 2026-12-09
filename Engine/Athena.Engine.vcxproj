@@ -29,12 +29,10 @@
     <ClInclude Include="Include\Object\athenaObject.h" />
     <ClInclude Include="include\object\memoryManager.h" />
     <ClInclude Include="include\object\script\script.h" />
-    <ClInclude Include="Include\object\actor\3d\mesh.h" />
     <ClInclude Include="source\object\actor\3d\actor3d.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="include\maths\maths.h" />
-    <ClCompile Include="Source\object\actor\3d\mesh.cpp" />
     <ClCompile Include="source\maths\transform3d.cpp" />
     <ClCompile Include="source\object\actor\actor.cpp" />
     <ClCompile Include="External\GLAD\src\gl.c" />

@@ -85,16 +85,26 @@ void actor::deleteChildByID(uint64_t childID) {
 
 }
 
+athenaObject::objectEditData* actor::getObjectData() {
+
+	return new actorEditData();
+
+}
+
+void actor::setObjectData(objectEditData* newData) {
+
+	actorEditData* editData = (actorEditData*)newData;
+	parentActor = (actor*)editData->newParentActor;
+
+}
+
 void actor::recursiveDeleteActors(actor* rootObject) {
 
 	if (rootObject == nullptr)
 		return;
 
-	while (rootObject->getChildCount() > 0) {
-
+	while (rootObject->getChildCount() > 0)
 		recursiveDeleteActors(rootObject->getChild(0));
-
-	}
 
 	printf("Deleting Object %llu\n", rootObject->getID());
 

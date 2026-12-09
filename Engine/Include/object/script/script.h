@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstdint>
+
 typedef void (*scriptFunction)();
 
 class script {
@@ -7,9 +9,9 @@ class script {
 public:
 
 	script() = default;
-	~script();
+	virtual ~script() = default;
 
-	enum scriptType : char {
+	enum scriptType : uint8_t {
 
 		cpp,
 		lua
@@ -18,7 +20,7 @@ public:
 
 	scriptType type = scriptType::cpp;
 
-	enum functionName : char {
+	enum functionName : uint8_t {
 
 		ready = 0,
 		process = 1,
@@ -27,10 +29,11 @@ public:
 
 	};
 
-	virtual const char* getFunctionString(functionName name) { return nullptr; }
+	virtual const char* getFunctionString(functionName name) = 0;
+	virtual void call(char* name) = 0;
+	virtual bool init() = 0;
 
-	virtual void call(char* name) {}
-	virtual bool init() { return false; }
+	static script* createScript(scriptType type);
 
 private:
 

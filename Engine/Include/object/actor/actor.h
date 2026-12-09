@@ -20,6 +20,15 @@ public:
 	void addChild(actor* newChild);
 	void deleteChildByID(uint64_t childID);
 
+	struct actorEditData : public objectEditData {
+
+		void* newParentActor;
+
+	};
+
+	virtual objectEditData* getObjectData() override;
+	virtual void setObjectData(objectEditData* newData) override;
+
 private:
 
 	void recursiveDeleteActors(actor* rootObject);

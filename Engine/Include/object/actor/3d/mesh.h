@@ -16,6 +16,14 @@ public:
 	std::vector<uint16_t> indices;
 	gpuHandle *gpuHandlePtr;
 
+	struct meshEditData : public actor3dEditData {
+
+
+	};
+
+	virtual objectEditData* getObjectData() override;
+	virtual void setObjectData(objectEditData* newData) override;
+
 private:
 
 	static constexpr size_t PREALLOCATED_BUFFER_SIZE_BYTES = 1024;

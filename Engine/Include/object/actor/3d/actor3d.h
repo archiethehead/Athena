@@ -9,7 +9,17 @@ public:
 
 	transform3d transform;
 
-private:
+	struct actor3dEditData : public actorEditData {
 
+		vector3 position;
+		vector3 scaling;
+		quaternion rotation;
+
+	};
+
+	virtual objectEditData* getObjectData() override;
+	virtual void setObjectData(objectEditData* newData) override;
+
+private:
 
 };
